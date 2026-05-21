@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaveSmart Budget</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Budgeting App</p>
+        <h1>SaveSmart</h1>
+        <p>Track expenses, monitor income, and stay on pace with your savings goal.</p>
+      </div>
+      <button id="resetBtn" class="ghost">Reset Data</button>
+    </section>
+
+    <section class="grid summary">
+      <div class="card">
+        <span>Total Income</span>
+        <strong id="incomeTotal">$0.00</strong>
+      </div>
+      <div class="card">
+        <span>Total Expenses</span>
+        <strong id="expenseTotal">$0.00</strong>
+      </div>
+      <div class="card">
+        <span>Remaining</span>
+        <strong id="remainingTotal">$0.00</strong>
+      </div>
+      <div class="card">
+        <span>Savings Progress</span>
+        <strong id="savingsProgress">$0.00 / $0.00</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Savings Goal</h2>
+      <div class="form-row">
+        <input id="goalName" placeholder="Goal name, e.g. Emergency Fund" />
+        <input id="goalAmount" type="number" min="0" step="0.01" placeholder="Goal amount" />
+        <button id="saveGoalBtn">Save Goal</button>
+      </div>
+      <div class="progress-wrap">
+        <div id="progressBar"></div>
+      </div>
+      <p id="goalText" class="muted">No goal set yet.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Add Transaction</h2>
+      <div class="form-row">
+        <input id="description" placeholder="Description" />
+        <input id="amount" type="number" min="0" step="0.01" placeholder="Amount" />
+        <select id="type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+        <select id="category">
+          <option>Food</option>
+          <option>Rent/Mortgage</option>
+          <option>Utilities</option>
+          <option>Transportation</option>
+          <option>Baby/Family</option>
+          <option>Pets</option>
+          <option>Debt</option>
+          <option>Savings</option>
+          <option>Entertainment</option>
+          <option>Other</option>
+        </select>
+        <button id="addBtn">Add</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <section class="panel">
+        <h2>Transactions</h2>
+        <div id="transactionList" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Spending by Category</h2>
+        <div id="categoryList" class="list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
